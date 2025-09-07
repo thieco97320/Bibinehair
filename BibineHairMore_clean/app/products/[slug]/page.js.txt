@@ -1,0 +1,44 @@
+import Image from "next/image";
+
+export default function ProductPage({ params }) {
+  const { slug } = params;
+
+  const products = {
+    "lace-front-18": {
+      title: 'Lace Front 18"',
+      price: 189,
+      desc: "Une lace front premium de 18 pouces, texture douce et naturelle.",
+      img: "/images/product-placeholder.jpg"
+    },
+    "deep-wave-20": {
+      title: 'Deep Wave 20"',
+      price: 219,
+      desc: "Cheveux ondulés 20 pouces, volume luxueux et longue tenue.",
+      img: "/images/product-placeholder.jpg"
+    }
+  };
+
+  const product = products[slug];
+
+  if (!product) {
+    return (
+      <div className="section py-16">
+        <h1 className="text-3xl">Produit introuvable</h1>
+      </div>
+    );
+  }
+
+  return (
+    <div className="section py-16 grid md:grid-cols-2 gap-10">
+      <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-white/10 shadow-soft">
+        <Image src={product.img} alt={product.title} fill style={{ objectFit: "cover" }} />
+      </div>
+      <div>
+        <h1 className="text-4xl font-serif mb-4">{product.title}</h1>
+        <p className="text-lg opacity-80 mb-6">{product.desc}</p>
+        <div className="text-2xl mb-6">{product.price}€</div>
+        <button className="btn w-full md:w-auto">Ajouter au panier</button>
+      </div>
+    </div>
+  );
+}
